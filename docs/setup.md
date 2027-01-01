@@ -7,7 +7,7 @@ glibc 2.35+ and libstdc++ with GLIBCXX_3.4.30. These are renderer requirements.
 
 ## Existing or offline installation
 
-If you already have vork 0.9.10,
+If you already have vork 0.9.11,
 the add-on looks on PATH and in the default user installation directory.
 An explicit `VORK_BIN` takes priority. Use an absolute path to the executable.
 

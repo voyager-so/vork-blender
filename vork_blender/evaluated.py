@@ -11,7 +11,7 @@ from .source_coordinates import GENERATED, generated_values, needs_generated, ev
 from .fields import density, strands, particle_paths
 from .materials import UnsupportedMaterial
 from .world import UnsupportedWorld
-from .pose import basis_matrix
+from .pose import affine_factors, basis_matrix
 from .shot import camera, light
 from .visibility import flags
 from .world import translate, preprocess_image
@@ -249,6 +249,29 @@ def snapshot(graph, root, *, track_motion=False, cancelled=lambda: False):
             if collection and collection.hide_render:
                 warn('Hidden instance collection', f'{collection.name} can be absent from the render graph',
                      source.name, fix='Enable rendering on the collection and exclude the source from the view layer')
+    def emit(parts, matrix, ob):
+        if not parts:
+            return
+        child_rotation = None
+        if matrix.to_3x3().is_orthogonal_axis_vectors:
+            t, q, scale = matrix.decompose()
+        else:
+            from mathutils import Matrix
+            left, scale, right = affine_factors(matrix.to_3x3())
+            t = matrix.translation
+            q = Matrix(left.tolist()).to_quaternion()
+            inner = Matrix(right.tolist()).to_quaternion()
+            child_rotation = [inner.x, inner.y, inner.z, inner.w]
+        transform = dict(translation=list(t), scale=list(scale), rotation=[q.x,q.y,q.z,q.w])
+        for key, binding in parts:
+            name = 'object_'+str(len(nodes))
+            mesh = dict(type='mesh', name=name, geometry=key, materials=[binding], **flags(ob))
+            if child_rotation is None:
+                nodes.append(dict(mesh, **transform))
+            else:
+                mesh['rotation'] = child_rotation
+                nodes.append(dict(type='node', name=name+'_parent', children=[mesh], **transform))
+
     for inst in graph.object_instances:
         checkpoint()
         ob = inst.object
@@ -333,11 +356,7 @@ def snapshot(graph, root, *, track_motion=False, cancelled=lambda: False):
         matrix = basis_matrix(4) @ inst.matrix_world
         if gas or ob.type == 'VOLUME':
             matrix = matrix @ transform
-        t, q, s = matrix.decompose()
-        for key, binding in meshes[identity]:
-            nodes.append(dict(type='mesh', name='object_'+str(len(nodes)), geometry=key,
-                              materials=[binding], translation=list(t), scale=list(s),
-                              rotation=[q.x,q.y,q.z,q.w], **flags(ob)))
+        emit(meshes[identity], matrix, ob)
     if not geometry:
         warn('No evaluated geometry', 'Only the World is visible',
              fix='Check render visibility, simulation caches and Geometry Nodes outputs')

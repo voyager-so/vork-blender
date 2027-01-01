@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 from .animation import camera_focus
 from .pose import basis_matrix, rotation as pose_rotation, z_up_to_y_up as cv
-from .camera import camera_fit, write_ortho_dof
+from .camera import camera_optics, write_ortho_dof
 from .light_graph import translate as translate_light
 
 
@@ -13,8 +13,7 @@ def camera(sc, deps, res, materials, writer, out, path_transport, wall):
         wall('non-square pixel aspect', 'square pixels at the output resolution')
     q = (basis @ cam_ob.matrix_world.to_3x3()).to_quaternion()
     cam = {'type':'camera','name':'camera','translation':cv(cam_ob.matrix_world.translation), 'rotation':[q.x,q.y,q.z,q.w], 'material':'camera-optics'}
-    optics = dict(clip_start=cd.clip_start,clip_end=cd.clip_end,lens=cd.lens,sensor_width=cd.sensor_width,sensor_height=cd.sensor_height,
-                  **camera_fit(cd, *res),shift=[cd.shift_x,cd.shift_y])
+    optics = camera_optics(cd, *res)
     if cd.type == 'ORTHO': optics.update(projection='ortho', ortho_scale=cd.ortho_scale)
     elif cd.type != 'PERSP': raise ValueError(f'Unsupported camera type {cd.type}')
 

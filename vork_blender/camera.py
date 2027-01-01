@@ -24,3 +24,11 @@ def camera_fit(data, width, height):
     if width >= height:
         return {'fit': 'horizontal'}
     return {'fit': 'vertical', 'sensor_height': data.sensor_width}
+
+
+def camera_optics(data, width, height):
+    optics = dict(clip_start=data.clip_start, clip_end=data.clip_end, lens=data.lens,
+                  sensor_width=data.sensor_width, sensor_height=data.sensor_height,
+                  shift=[data.shift_x, data.shift_y])
+    optics.update(camera_fit(data, width, height))
+    return optics

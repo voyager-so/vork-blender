@@ -10,7 +10,7 @@ Check one frame before starting an animation.
 
 1. In Preferences, open Add-ons, choose **Install from Disk** and select
    `vork_blender.zip`. Enable **vork**. Keep the ZIP intact.
-2. In Render Properties choose **vork**. If you already have vork 0.9.10,
+2. In Render Properties choose **vork**. If you already have vork 0.9.11,
    the add-on looks on PATH and in the default user installation directory.
    An explicit `VORK_BIN` takes priority. Use an absolute path to the executable.
 3. To get a private copy choose **Install vork for this user**. Confirm only
@@ -25,7 +25,7 @@ Check one frame before starting an animation.
 
 To revert, choose your previous engine, disable the add-on and remove it
 through Preferences. The private copy lives in
-`~/.local/share/vork-blender/0.9.10`. After closing Blender and allowing
+`~/.local/share/vork-blender/0.9.11`. After closing Blender and allowing
 five minutes for idle sessions to exit, move that directory aside to go back
 to your system installation. Your system installation is never replaced.
 

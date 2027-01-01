@@ -3,7 +3,7 @@
 bl_info = {
     'name': 'vork',
     'author': 'vork contributors',
-    'version': (0, 1, 0),
+    'version': (0, 1, 1),
     'blender': (5, 2, 0),
     'category': 'Render',
     'description': 'Render evaluated frames with an installed vork session',

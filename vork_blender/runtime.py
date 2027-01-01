@@ -14,7 +14,7 @@ import tempfile
 from urllib.request import urlopen
 import zipfile
 
-VERSION = '0.9.10'
+VERSION = '0.9.11'
 BINARY = 'vork.exe' if os.name == 'nt' else 'vork'
 PRIVATE = Path.home()/'.local'/'share'/'vork-blender'/VERSION
 BASE = f'https://github.com/voyager-so/vork/releases/download/v{VERSION}/'

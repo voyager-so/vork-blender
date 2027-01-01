@@ -128,3 +128,30 @@ class Distribution(unittest.TestCase):
                     self.assertEqual(archive.read(name), (root / name).read_bytes())
                     if name.endswith(('.py', '.slang')):
                         self.assertIn(b'GPL-3.0-or-later', archive.read(name).splitlines()[0])
+
+
+class Camera(unittest.TestCase):
+    def test_auto_fit_spans_long_axis_with_sensor_width(self):
+        from types import SimpleNamespace
+        from vork_blender.camera import camera_optics
+        data = SimpleNamespace(sensor_fit='AUTO', sensor_width=36, sensor_height=24,
+                               lens=50, clip_start=.1, clip_end=100, shift_x=0, shift_y=0)
+        portrait = camera_optics(data, 1080, 1920)
+        self.assertEqual((portrait['fit'], portrait['sensor_height']), ('vertical', 36))
+        landscape = camera_optics(data, 1920, 1080)
+        self.assertEqual((landscape['fit'], landscape['sensor_height']), ('horizontal', 24))
+        data.sensor_fit = 'VERTICAL'
+        self.assertEqual(camera_optics(data, 1080, 1920)['sensor_height'], 24)
+
+
+class Transform(unittest.TestCase):
+    def test_rotated_mesh_under_nonuniform_parent(self):
+        import numpy as np
+        from vork_blender.pose import affine_factors
+        c = 2 ** -0.5
+        for x in (2, -2):
+            linear = np.diag([x, 1, 1]) @ [[c, -c, 0], [c, c, 0], [0, 0, 1]]
+            left, scale, right = affine_factors(linear)
+            self.assertAlmostEqual(np.linalg.det(left), 1)
+            self.assertAlmostEqual(np.linalg.det(right), 1)
+            np.testing.assert_allclose(left @ np.diag(scale) @ right, linear, atol=1e-12)

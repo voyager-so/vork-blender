@@ -28,3 +28,17 @@ def rotation(matrix, *, area=False):
             normal.normalize()
             matrix.col[2] = (*normal, 0.)
     return matrix.decompose()[1]
+
+
+def affine_factors(linear):
+    """Factor shear into two proper rotations around a signed diagonal scale."""
+    import numpy as np
+    left, scale, right = np.linalg.svd(np.asarray(linear, dtype=float))
+    # A quaternion cannot represent a reflection. Transfer it to the scale.
+    if np.linalg.det(left) < 0:
+        left[:, -1] *= -1
+        scale[-1] *= -1
+    if np.linalg.det(right) < 0:
+        right[-1, :] *= -1
+        scale[-1] *= -1
+    return left, scale, right

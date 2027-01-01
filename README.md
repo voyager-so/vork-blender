@@ -22,7 +22,7 @@ Check the [card and driver requirements](docs/setup.md) before installing.
 2. Open **Edit → Preferences → Add-ons**. Open the menu at the top right and choose **Install from Disk**.
 3. Select `vork_blender.zip` and make sure **vork** is enabled.
 4. In **Render Properties**, set **Render Engine** to **vork**.
-5. Click **Install vork for this user** and confirm the download of vork 0.9.10. Watch the status bar for progress. If you already have that version, you can skip this step.
+5. Click **Install vork for this user** and confirm the download of vork 0.9.11. Watch the status bar for progress. If you already have that version, you can skip this step.
 
 ## Your first render
 

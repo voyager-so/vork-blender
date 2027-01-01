@@ -8,7 +8,7 @@ contains source assets, reports and a worker log. Keep it private.
 
 Removing the add-on leaves the separate renderer and cache on disk. To
 remove them too, close Blender, wait at least five minutes for the last
-render session to exit, then delete `~/.local/share/vork-blender/0.9.10`
+render session to exit, then delete `~/.local/share/vork-blender/0.9.11`
 and the default `~/.cache/vork-blender` folder. On Windows, `~` means
 your user folder. Windows may report a file in use if you delete the
 renderer sooner. Keep any files you need from a custom cache location.
